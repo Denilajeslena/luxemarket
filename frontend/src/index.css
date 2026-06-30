@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  /* User-defined luxury palette */
+  --color-burgundy: #6B1E2B;
+  --color-wine: #7A2235;
+  --color-plum: #51213A;
+  --color-gold: #C8A45A;
+  --color-champagne: #F3E6CF;
+  --color-warm-beige: #F7F1EA;
+  --color-ivory: #FFFDF9;
+  --color-rose-blush: #F4E3E7;
+
+  /* Keep base mapping for backwards compatibility if needed */
+  --color-primary: var(--color-burgundy);
+  --color-secondary: var(--color-rose-blush);
+  --color-accent: var(--color-gold);
+  --color-bg-light: var(--color-ivory);
+  --color-text-dark: #2F2522;
+  
+  --color-success: #6B8E6B;
+  --color-danger: #A74E4E;
+  
+  --font-sans: 'Inter', sans-serif;
+  --font-poppins: 'Playfair Display', serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg-light);
+    color: var(--color-text-dark);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-poppins);
+  }
+}
+
+/* Editorial styling utilities */
+@layer utilities {
+  .glass {
+    @apply bg-ivory/80 backdrop-blur-sm border border-champagne shadow-[0_4px_12px_rgba(107,30,43,0.05)];
+  }
+  .glass-dark {
+    @apply bg-plum/90 backdrop-blur-md border border-wine/50 shadow-[0_8px_32px_0_rgba(107,30,43,0.2)];
+  }
+  .glass-card {
+    @apply bg-gradient-to-br from-warm-beige to-champagne/30 border border-champagne shadow-[0_4px_16px_rgba(107,30,43,0.06)] hover:shadow-[0_8px_20px_rgba(107,30,43,0.1)] transition-shadow duration-300 rounded-sm;
+  }
+  
+  /* Luxury specific classes */
+  .luxury-card {
+    @apply bg-gradient-to-br from-champagne/80 to-rose-blush/60 border border-champagne border-t-4 border-t-burgundy shadow-[0_4px_20px_rgba(107,30,43,0.08)] hover:shadow-[0_8px_24px_rgba(107,30,43,0.12)] hover:border-gold/50 hover:border-t-burgundy transition-all duration-300 rounded-sm;
+    color: var(--color-text-dark);
+  }
+  
+  .luxury-table-header {
+    @apply bg-burgundy text-champagne font-poppins text-xs uppercase tracking-widest font-semibold border-b-2 border-gold/50;
+  }
+  
+  .luxury-table-row {
+    @apply odd:bg-ivory even:bg-warm-beige border-b border-champagne/50 hover:bg-rose-blush/60 transition-colors duration-200 text-sm font-light text-text-dark;
+  }
+  
+  .luxury-btn-primary {
+    @apply bg-gradient-to-r from-burgundy to-wine text-champagne border border-transparent hover:border-gold/40 shadow-[0_2px_10px_rgba(107,30,43,0.2)] hover:shadow-[0_4px_15px_rgba(107,30,43,0.3)] transition-all duration-300;
+  }
+  
+  .luxury-btn-secondary {
+    @apply bg-champagne text-burgundy border border-gold/40 hover:bg-warm-beige hover:border-gold transition-all duration-300;
+  }
+  
+  .luxury-section-header {
+    @apply bg-transparent border-l-4 border-burgundy border-t border-t-burgundy/20 border-b border-wine/20 py-3 px-6 mb-6 text-burgundy font-poppins;
+  }
+
+  /* Smooth transitions */
+  .transition-all-smooth {
+    @apply transition-all duration-300 ease-in-out;
+  }
+}
